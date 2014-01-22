@@ -36,7 +36,7 @@
 
 Name:           ant
 Version:        1.9.2
-Release:        7%{?dist}
+Release:        9%{?dist}
 Epoch:          0
 Summary:        Build tool for java
 Summary(it):    Tool per la compilazione di programmi java
@@ -298,6 +298,8 @@ Test utility tasks for %{name}.
 
 %package manual
 Summary:        Manual for %{name}
+# tutorial-tasks-filesets-properties.zip contains ASL 1.1 files
+License:        ASL 2.0 and ASL 1.1
 
 %description manual
 Documentation for %{name}.
@@ -584,6 +586,13 @@ cp -pr build/javadocs/* $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 # -----------------------------------------------------------------------------
 
 %changelog
+* Tue Jan 21 2014 Stanislav Ochotnicky <sochotnicky@redhat.com> - 0:1.9.2-9
+- Fix license of manual subpackage
+- Resolves: rhbz#1055629
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 01.9.2-8
+- Mass rebuild 2013-12-27
+
 * Thu Sep 12 2013 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.9.2-7
 - Install Maven depmaps in appropriate subpackages
 - Resolves: rhbz#996062
