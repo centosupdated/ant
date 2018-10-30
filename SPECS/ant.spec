@@ -35,8 +35,8 @@
 %global major_version 1.8
 
 Name:           ant
-Version:        1.9.2
-Release:        9%{?dist}
+Version:        1.9.4
+Release:        2%{?dist}
 Epoch:          0
 Summary:        Build tool for java
 Summary(it):    Tool per la compilazione di programmi java
@@ -46,12 +46,15 @@ URL:            http://ant.apache.org/
 Source0:        http://archive.apache.org/dist/ant/source/apache-ant-%{version}-src.tar.bz2
 Source2:        apache-ant-%{major_version}.ant.conf
 
+Patch1:         0001-Fix-arbitrary-file-write-vulnerability.patch
+
 # Fix some places where copies of classes are included in the wrong jarfiles
 Patch4:         apache-ant-class-path-in-manifest.patch
 
 BuildRequires:  jpackage-utils >= 0:1.7.5
 BuildRequires:  java-devel >= 0:1.5.0
 BuildRequires:  ant
+BuildRequires:  ant-apache-xalan2
 BuildRequires:  ant-junit
 BuildRequires:  junit
 BuildRequires:  xalan-j2
@@ -326,6 +329,8 @@ Javadoc pour %{name}.
 #Fixup version
 find -name build.xml -o -name pom.xml | xargs sed -i -e s/-SNAPSHOT//
 
+%patch1 -p1
+
 # Fix class-path-in-manifest rpmlint warning
 %patch4
 
@@ -586,6 +591,13 @@ cp -pr build/javadocs/* $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 # -----------------------------------------------------------------------------
 
 %changelog
+* Tue Jun 26 2018 Michael Simacek <msimacek@redhat.com> - 0:1.9.4-2
+- Backport fix for arbitrary file write vulnerability
+- Resolves: rhbz#1584407
+
+* Fri Jun 22 2018 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.9.4-1
+- Update to upstream version 1.9.4
+
 * Tue Jan 21 2014 Stanislav Ochotnicky <sochotnicky@redhat.com> - 0:1.9.2-9
 - Fix license of manual subpackage
 - Resolves: rhbz#1055629
